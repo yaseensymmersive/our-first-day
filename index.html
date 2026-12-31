@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Our first day</title>
-<meta name="claude:search" content="A New Year gift page for a partner in a long distance relationship. The reader taps a gift box to open it, uncovers photos of a first date one by one, unseals a letter, sets off fireworks and holds a heart to reveal the last line. Night purple, sky blue, cream corduroy and dusty rose. Also: digital love letter, surprise reveal, greeting card.">
+<meta name="claude:search" content="A New Year gift page for a partner in a long distance relationship. The reader taps a gift box to open it, uncovers photos of a first date one by one, unseals a letter, pulls two stars together, sets off fireworks to music box music and holds a heart to reveal the last line. Night purple, sky blue, cream corduroy and dusty rose. Also: digital love letter, surprise reveal, greeting card.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -34,9 +34,11 @@ h2{font-size:clamp(32px,6vw,50px)}p{margin:0}img{display:block;width:100%;height
 .js .hero h1,.js .hero p,.js .hero button,.js .hero img{transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.3,1)}
 .js .hero p{transition-delay:.5s}.js .hero button{transition-delay:.9s}.js .hero img{transition-delay:.15s}
 .js.locked .hero>:not(canvas){opacity:0;transform:translateY(40px)}
-#pops{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}.pop{position:absolute;z-index:60;width:22px;height:22px;margin:-11px;pointer-events:none}
+#pops{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}#snd{display:none}.js #snd{display:grid;place-content:center;position:fixed;right:14px;bottom:14px;z-index:40;width:46px;height:46px;padding:0;background:#2b2350cc;color:#fff6f1}.js.locked #snd{visibility:hidden}
+#snd svg{width:24px;fill:currentColor}#snd .sl{display:none}#snd[aria-pressed=false] .sl{display:block}#snd[aria-pressed=false]{opacity:.75}
+.pop{position:absolute;z-index:60;width:22px;height:22px;margin:-11px;pointer-events:none}
 </style>
-<div id="pops" aria-hidden="true"></div><div class="gift" id="gift"><h2>I have something for you</h2><p>Tap the gift to open it</p>
+<div id="pops" aria-hidden="true"></div><button id="snd" type="button" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="17.5" cy="15.5" r="2.6"/><path class="sl" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2"/></svg></button><div class="gift" id="gift"><h2>I have something for you</h2><p>Tap the gift to open it</p>
 <button id="open" type="button" aria-label="Open the gift"><svg viewBox="0 0 240 240" aria-hidden="true">
 <ellipse cx="120" cy="224" rx="92" ry="9" fill="#1d173a" opacity=".55"/>
 <path d="M40 112h160v104a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8Z" fill="#b97a78"/><path d="M150 112h50v104a8 8 0 0 1-8 8h-42Z" fill="#8d5a5a" opacity=".55"/>
@@ -105,9 +107,17 @@ figcaption{padding:14px 6px 0;line-height:1.5}
 <style>
 .nite{position:relative;background:linear-gradient(#2b2350,#5a3a66 70%,#8d5a5a);color:#fff6f1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nite canvas{z-index:0}
-.nite .in{position:relative;text-align:center;padding-top:clamp(240px,46vh,400px)}
+.nite .in{position:relative;text-align:center;padding-top:clamp(250px,46vh,400px)}
 .nite button{margin:24px 0 clamp(56px,9vw,90px)}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:active{scale:.97}
+.two{display:none}.js .two{display:block;position:absolute;left:0;right:0;top:0;height:clamp(250px,46vh,400px)}
+.two svg{display:block;width:44px;margin:0 auto 4px;filter:drop-shadow(0 0 9px #ffd98a)}
+.two .me,.nite .two #sy{position:absolute;top:56%;width:84px;margin:-42px;padding:10px 0;background:none;color:#fff6f1;font:400 17px/1.2 Pen,cursive;text-align:center}
+.two .me{left:calc(100% - 62px);top:36%}.me svg{fill:#ffd98a}.nite .two #sy{left:62px;top:72%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:grab;z-index:2;animation:beat 1.7s infinite}.nite .two #sy.dr{animation:none}#sy svg{fill:#ff9fae;pointer-events:none}
+.ln{position:absolute;height:2px;background:linear-gradient(90deg,#ff9fae,#ffd98a);transform-origin:0 50%;opacity:.25}
+.two.ok .me,.two.ok #sy,.two.ok .ln{opacity:0;transition:opacity .5s}.two.ok{pointer-events:none}
+.far{display:none}.js .far{display:block}.js .far.off{display:none}.far p,.near p{margin-top:12px}
+.js .near{display:none}.js .near.on{display:block;animation:rise 1.2s both}.js #go{visibility:hidden}.js #go.on{visibility:visible}
 .nite .sub{max-width:30em;margin:12px auto 30px}
 .fr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,26px)}
 .fr div{background:#fff6f1;color:var(--ink);padding:10px 10px 16px;line-height:1.35;font-size:16px}
@@ -123,16 +133,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:active{sca
 .end{margin-top:clamp(48px,8vw,80px);font:700 clamp(28px,5vw,42px)/1.15 Gab,system-ui,sans-serif}
 </style>
 <section class="nite" id="nite"><canvas id="cv" aria-hidden="true"></canvas><div class="in">
-<h2>So here is a sky for us</h2><p style="margin-top:12px">Tap anywhere on it.</p><button id="go" type="button">Light up 2027</button>
+<div class="two" id="two"><span class="ln" id="ln"></span><button id="sy" type="button" aria-label="Your star. Pull it to mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11Z"/></svg>you</button><div class="me" id="sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11Z"/></svg>me</div></div>
+<div class="far" id="far"><h2>We are far apart tonight</h2><p>Pull your star to mine.</p></div>
+<div class="near" id="near"><h2>Different places, same sky</h2><p>Tap anywhere to light it up.</p></div><button id="go" type="button">Light up 2027</button>
 <h2>Photos we still have to take</h2><p class="sub">I left these empty on purpose.</p>
 <div class="fr"><div>Our second date</div><div>Our next ride together</div><div>Dinner, you choose the place</div><div>Next New Year, side by side</div></div>
 <div class="last" id="last"><p>There is one more thing I want to tell you.</p><button id="hold" type="button" aria-label="Hold the heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="hc"><path d="M12 21C5 15 2 11.5 2 7.8A5.3 5.3 0 0 1 12 5a5.3 5.3 0 0 1 10 2.8C22 11.5 19 15 12 21Z"/></clipPath></defs><path d="M12 21C5 15 2 11.5 2 7.8A5.3 5.3 0 0 1 12 5a5.3 5.3 0 0 1 10 2.8C22 11.5 19 15 12 21Z" fill="#fff6f122" stroke="#ffc9c4" stroke-width=".9"/><g clip-path="url(#hc)"><rect class="lv" width="24" height="24" fill="#ff8f9d"/></g></svg></button><p>Press and hold the heart</p></div><p class="end" id="end">Even if it takes time, my love,<br>I want to be with you forever.</p></div></section></main>
 
 <script>{
+let joined=!document.documentElement.classList.contains("js");
 const sky=(sec,cv,btn,cols,night)=>{
 const c=document.getElementById(cv),s=document.getElementById(sec),x=c.getContext('2d');let W,H,P=[],stars=[],run=0,last=0;
 const base=()=>{x.clearRect(0,0,W,H);for(const t of stars){x.globalAlpha=t.a;x.fillStyle='#fff';x.beginPath();x.arc(t.x*W,t.y*H,t.r,0,7);x.fill()}x.globalAlpha=1};
-const rest=()=>{base();if(!night)return;
+const rest=()=>{base();if(!night||!joined)return;
  [[.24,150,95,0],[.74,110,75,1],[.55,215,48,2]].forEach(([u,v,r,k])=>{const R=Math.min(r,W*.2);x.strokeStyle=cols[k];x.lineWidth=2;x.lineCap='round';for(let i=0;i<26;i++){const a=i/26*6.283,q=R*(i%2?1:.72);x.beginPath();x.moveTo(u*W+Math.cos(a)*q*.35,v+Math.sin(a)*q*.35);x.lineTo(u*W+Math.cos(a)*q,v+Math.sin(a)*q);x.stroke()}})};
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=s.clientWidth;H=s.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);if(!run)rest()};
 if(night)for(let i=0;i<120;i++)stars.push({x:Math.random(),y:Math.random()**1.6*.9,r:.5+Math.random()*1.1,a:.25+Math.random()*.6});
@@ -141,25 +154,45 @@ const burst=(X,Y)=>{const k=cols[Math.random()*4|0],heart=Math.random()<.4,n=70;
 const step=t=>{const d=Math.min((t-last)/1000,.04);last=t;base();x.lineWidth=2.4;x.lineCap='round';P=P.filter(p=>(p.l-=d*.55)>0);
  for(const p of P){const f=Math.exp(-1.7*d);p.vx*=f;p.vy=p.vy*f+38*d;p.x+=p.vx*d;p.y+=p.vy*d;x.globalAlpha=Math.min(1,p.l*1.6);x.strokeStyle=p.k;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*.06,p.y-p.vy*.06);x.stroke()}
  x.globalAlpha=1;if(P.length)requestAnimationFrame(step);else{run=0;rest()}};
-s.addEventListener('click',e=>{if(e.target.id===btn)return;const r=s.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)});
+s.addEventListener('click',e=>{if(e.target.id===btn||night&&!joined)return;const r=s.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)});
 const show=()=>{for(let i=0;i<8;i++)setTimeout(()=>burst(W*(.15+Math.random()*.7),70+Math.random()*230),i*330)};
 document.getElementById(btn).addEventListener('click',show);
-const ro=new ResizeObserver(size);ro.observe(s);size();return{show,burst}};
+const ro=new ResizeObserver(size);ro.observe(s);size();return{show,burst,rest}};
 const nite=sky('nite','cv','go',['#ffd98a','#ff9fae','#b2caf5','#fff6f1'],true);
 const first=sky('top','cv0','go0',['#ffffff','#c2315c','#fff3a6','#3b2a78'],false);
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
 const HP='M12 21C5 15 2 11.5 2 7.8A5.3 5.3 0 0 1 12 5a5.3 5.3 0 0 1 10 2.8C22 11.5 19 15 12 21Z';
 const pop=(X,Y,n=12)=>{if(calm)return;for(let i=0;i<n;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('class','pop');e.innerHTML='<path d="'+HP+'" fill="'+['#ff8f9d','#fff6f1','#ffd98a','#c2315c'][i%4]+'"/>';e.style.left=X+'px';e.style.top=Y+'px';$('pops').append(e);
  const a=Math.random()*6.283,d=70+Math.random()*120;e.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-50}px) scale(${.7+Math.random()}) rotate(${Math.random()*80-40}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.15}px,${Math.sin(a)*d+40}px) scale(.5)`,opacity:0}],{duration:1300+Math.random()*600,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>e.remove()}};
+// music box, played by the page itself: no audio file
+let ac,out,nx=0,bt=0,on=true,iv=0;
+const N=m=>440*2**((m-69)/12);
+const ring=(m,t,v=.16,d=2.4)=>{if(!ac)return;for(const[k,g,q]of[[1,1,d],[2,.28,d*.6],[4.02,.07,d*.25]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=N(m)*k;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.008);a.gain.exponentialRampToValueAtTime(.0001,t+q);o.connect(a).connect(out);o.start(t);o.stop(t+q+.05)}};
+const BASS=[[53,60,65,69],[48,55,64,67],[50,57,62,65],[46,53,62,65],[53,60,65,69],[45,52,60,64],[46,53,58,62],[48,55,60,64]];
+const TUNE=[77,0,76,72,0,0,69,72, 76,0,0,74,72,0,0,0, 74,0,72,69,0,0,65,69, 70,0,0,72,74,0,0,0, 81,0,79,77,0,0,76,72, 76,0,0,72,69,0,0,0, 74,0,77,74,0,70,0,72, 72,0,0,76,79,0,0,0];
+const tick=()=>{while(nx<ac.currentTime+.5){const i=bt%64,c=BASS[i>>3];if(i%2===0)ring(c[(i>>1)%4],nx,.055,2);if(TUNE[i])ring(TUNE[i],nx,.13,2.8);nx+=.31;bt++}};
+const music=()=>{try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();out=ac.createGain();out.gain.value=.55;const d=ac.createDelay(1),f=ac.createGain();d.delayTime.value=.31;f.gain.value=.3;out.connect(ac.destination);out.connect(d);d.connect(f).connect(d);f.connect(ac.destination);nx=ac.currentTime+.9}ac.resume();clearInterval(iv);iv=setInterval(()=>{if(ac.state!=='running')return;if(nx<ac.currentTime)nx=ac.currentTime+.05;tick()},120)}catch(e){}};
+const chime=(...m)=>{if(ac&&on)m.forEach((x,i)=>ring(x,ac.currentTime+.02+i*.09,.14,1.6))};
+document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():on&&ac.resume()});
 const mid=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
 history.scrollRestoration='manual';scrollTo(0,0);
 const rest2=[$('top'),document.querySelector('main')];rest2.forEach(e=>e.inert=true);
-$('open').addEventListener('click',()=>{const g=$('gift');if(g.classList.contains('go'))return;g.classList.add('go');const[X,Y]=mid($('open'));setTimeout(()=>pop(X,Y-20,26),calm?0:850);
+$('open').addEventListener('click',()=>{const g=$('gift');if(g.classList.contains('go'))return;g.classList.add('go');music();const[X,Y]=mid($('open'));setTimeout(()=>pop(X,Y-20,26),calm?0:850);
  setTimeout(()=>{rest2.forEach(e=>e.inert=false);root.classList.remove('locked');g.classList.add('bye');if(!calm)setTimeout(first.show,900);setTimeout(()=>g.remove(),800)},calm?50:2050)});
-document.querySelectorAll('.lidp').forEach(b=>b.addEventListener('click',()=>{b.closest('figure').classList.add('on');setTimeout(()=>pop(...mid(b.parentNode)),300)}));
-$('env').addEventListener('click',()=>{const v=$('env');if(v.classList.contains('op'))return;v.classList.add('op');pop(...mid(v));setTimeout(()=>{v.remove();$('txt').classList.add('on')},calm?50:1300)});
+document.querySelectorAll('.lidp').forEach(b=>b.addEventListener('click',()=>{b.closest('figure').classList.add('on');chime(77,81,84);setTimeout(()=>pop(...mid(b.parentNode)),300)}));
+$('env').addEventListener('click',()=>{const v=$('env');if(v.classList.contains('op'))return;v.classList.add('op');chime(72,77,81,84);pop(...mid(v));setTimeout(()=>{v.remove();$('txt').classList.add('on')},calm?50:1300)});
+$('snd').addEventListener('click',()=>{on=!on;$('snd').setAttribute('aria-pressed',on);if(on)music();else ac?.suspend()});
+const two=$('two'),sy=$('sy'),sm=$('sm'),ln=$('ln');let sx=0,sY=0,ox=0,oy=0,dg=false;
+const line=()=>{const q=two.getBoundingClientRect(),k=e=>{const b=e.querySelector('svg').getBoundingClientRect();return[b.left+b.width/2-q.left,b.top+b.height/2-q.top]},[a,b]=k(sy),[c,d]=k(sm),L=Math.hypot(c-a,d-b);ln.style.left=a+'px';ln.style.top=b+'px';ln.style.width=L+'px';ln.style.transform=`rotate(${Math.atan2(d-b,c-a)}rad)`;ln.style.opacity=Math.max(.25,1-L/260);return L};
+const meet=()=>{if(joined)return;joined=true;dg=false;const[X,Y]=mid(sm.querySelector('svg'));two.classList.add('ok');ln.style.display='none';chime(65,72,77,81,84);pop(X,Y,30);$('far').classList.add('off');$('near').classList.add('on');$('go').classList.add('on');nite.rest();if(!calm)setTimeout(nite.show,500)};
+const mv=(x,y)=>{sx=x;sY=y;sy.style.translate=x+'px '+y+'px'};
+sy.addEventListener('pointerdown',e=>{if(joined)return;dg=true;ox=e.clientX-sx;oy=e.clientY-sY;sy.classList.add('dr');sy.setPointerCapture(e.pointerId)});
+sy.addEventListener('pointermove',e=>{if(!dg)return;mv(e.clientX-ox,e.clientY-oy);if(line()<58)meet()});
+for(const x of['pointerup','pointercancel'])sy.addEventListener(x,()=>{dg=false;sy.classList.remove('dr')});
+sy.addEventListener('click',e=>{e.stopPropagation();if(e.detail===0)meet()});
+const lo=new ResizeObserver(()=>{if(!joined)line()});lo.observe(two);
 let tm=0;const hb=$('hold');
-const done=()=>{tm=0;const[X,Y]=mid(hb);$('last').classList.add('off');$('end').classList.add('on');pop(X,Y,34);if(calm)return;const q=$('nite').getBoundingClientRect(),y=Y-q.top;for(let i=0;i<9;i++)setTimeout(()=>nite.burst(q.width*(.12+Math.random()*.76),y-260+Math.random()*300),i*300)};
+const done=()=>{tm=0;const[X,Y]=mid(hb);$('last').classList.add('off');$('end').classList.add('on');chime(65,69,72,77,81,84,89);pop(X,Y,34);if(calm)return;const q=$('nite').getBoundingClientRect(),y=Y-q.top;for(let i=0;i<9;i++)setTimeout(()=>nite.burst(q.width*(.12+Math.random()*.76),y-260+Math.random()*300),i*300)};
 const up=()=>{clearTimeout(tm);tm=0;hb.classList.remove('dn')};
 hb.addEventListener('pointerdown',()=>{up();hb.classList.add('dn');tm=setTimeout(done,1500)});
 for(const x of['pointerup','pointercancel','pointerleave'])hb.addEventListener(x,up);
