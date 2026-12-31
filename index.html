@@ -20,6 +20,7 @@ h2{font-size:clamp(32px,6vw,50px)}p{margin:0}img{display:block;width:100%;height
 .js .gift{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:24px;overflow:hidden;color:#fff6f1;background:radial-gradient(circle at 50% 55%,#6d4672,#2b2350 70%)}
 .js.locked,.js.locked body{overflow:hidden}
 .gift h2,.gift p{transition:opacity .4s}.gift p{font-size:18px}
+.gift .p2{display:none}.yt .gift .p2{display:block}.yt .gift .p1{display:none}.yt .gift{padding-bottom:262px}.yt .gift button{width:min(52vw,28vh,240px)}
 .gift button{all:unset;cursor:pointer;width:min(68vw,290px);position:relative;-webkit-tap-highlight-color:transparent;animation:bob 2.6s ease-in-out infinite}
 .gift button:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:20px}
 .gift svg{display:block;width:100%;overflow:visible}
@@ -38,7 +39,7 @@ h2{font-size:clamp(32px,6vw,50px)}p{margin:0}img{display:block;width:100%;height
 #snd svg{width:24px;fill:currentColor}#snd .sl{display:none}#snd[aria-pressed=false] .sl{display:block}#snd[aria-pressed=false]{opacity:.75}
 .pop{position:absolute;z-index:60;width:22px;height:22px;margin:-11px;pointer-events:none}
 </style>
-<div id="pops" aria-hidden="true"></div><button id="snd" type="button" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="17.5" cy="15.5" r="2.6"/><path class="sl" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2"/></svg></button><div class="gift" id="gift"><h2>I have something for you</h2><p>Tap the gift to open it</p>
+<div id="pops" aria-hidden="true"></div><button id="snd" type="button" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="17.5" cy="15.5" r="2.6"/><path class="sl" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2"/></svg></button><div class="gift" id="gift"><h2>I have something for you</h2><p class="p1">Tap the gift to open it</p><p class="p2">Play the song first, then tap the gift</p>
 <button id="open" type="button" aria-label="Open the gift"><svg viewBox="0 0 240 240" aria-hidden="true">
 <ellipse cx="120" cy="224" rx="92" ry="9" fill="#1d173a" opacity=".55"/>
 <path d="M40 112h160v104a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8Z" fill="#b97a78"/><path d="M150 112h50v104a8 8 0 0 1-8 8h-42Z" fill="#8d5a5a" opacity=".55"/>
@@ -78,10 +79,11 @@ figcaption{padding:14px 6px 0;line-height:1.5}
 <style>
 .song{background:var(--sky);text-align:center}.song .in{padding-block:clamp(44px,7vw,80px)}.song p{margin:10px auto 22px;max-width:28em}
 .vid{width:200px;height:200px;margin:auto;background:#1d2a4d;padding:0;box-shadow:0 0 0 10px #fff,0 18px 34px -8px #1d2a4d66}.vid iframe{display:block;width:100%;height:100%;border:0}
+.yt.locked .vid{position:fixed;z-index:55;left:50%;bottom:32px;margin:0 0 0 -100px;transition:opacity .4s}.yt.locked .vid.fade{opacity:0}
 .song a{display:none;font:600 18px/1 Gab,system-ui,sans-serif;color:#fff6f1;background:var(--rose);border-radius:99px;padding:17px 30px;text-decoration:none}
 .song.no .vid{display:none}.song.no a{display:inline-block}
 </style>
-<main><section class="song no" id="song"><div class="in"><h2>This song is for you</h2><p>If you can’t hear it, press play. Then keep scrolling and listen.</p><div class="vid"><div id="yt"></div></div><a href="https://www.youtube.com/watch?v=naUqWQ-of6o&amp;t=30s" target="_blank" rel="noopener">Play it on YouTube</a></div></section>
+<main><section class="song no" id="song"><div class="in"><h2>This song is for you</h2><p>Keep scrolling and let it play. If you can’t hear it, press play.</p><div class="vid"><div id="yt"></div></div><a href="https://www.youtube.com/watch?v=naUqWQ-of6o&amp;t=30s" target="_blank" rel="noopener">Play it on YouTube</a></div></section>
 <section class="day"><div class="in"><h2>We have had one day together</h2>
 <p class="lead">Only one. So I kept every piece of it. Open them one by one.</p>
 <div class="g">
@@ -182,9 +184,9 @@ const music=()=>{try{if(!ac){const A=window.AudioContext||window.webkitAudioCont
 const song=()=>{try{yp?.playVideo?.()}catch(e){}};
 window.onYouTubeIframeAPIReady=()=>{$('song').classList.remove('no');const t=setTimeout(()=>$('song').classList.add('no'),12000);
  const p=new YT.Player('yt',{videoId:'naUqWQ-of6o',width:'100%',height:'100%',playerVars:{start:30,playsinline:1,rel:0},events:{
- onReady:()=>{clearTimeout(t);$('song').classList.remove('no');yp=p;if(!root.classList.contains('locked')&&on)song()},
- onError:()=>{clearTimeout(t);singing=false;$('song').classList.add('no')},
- onStateChange:e=>{if(e.data===1){singing=true;on=true;$('snd').setAttribute('aria-pressed',true)}else if(e.data===0){singing=false;if(on)music()}}}})};
+ onReady:()=>{clearTimeout(t);$('song').classList.remove('no');yp=p;root.classList.add('yt');if(!root.classList.contains('locked')&&on)song()},
+ onError:()=>{clearTimeout(t);singing=false;root.classList.remove('yt');if(on&&ac)music();$('song').classList.add('no')},
+ onStateChange:e=>{if(e.data===1){singing=true;on=true;$('snd').setAttribute('aria-pressed',true)}else if(e.data===0){try{p.seekTo(30,true);p.playVideo()}catch(x){singing=false}}}}})};
 {const y=document.createElement('script');y.src='https://www.youtube.com/iframe_api';document.head.append(y)}
 // firework sound: a deep pop, then crackles
 let bm,cr,fx,lc=0;
@@ -198,8 +200,8 @@ const chime=(...m)=>{if(ac&&on)m.forEach((x,i)=>ring(x,ac.currentTime+.02+i*.09,
 document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():on&&ac.resume()});
 const mid=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
 history.scrollRestoration='manual';scrollTo(0,0);
-const rest2=[$('top'),document.querySelector('main')];rest2.forEach(e=>e.inert=true);
-$('open').addEventListener('click',()=>{const g=$('gift');if(g.classList.contains('go'))return;g.classList.add('go');music();song();const[X,Y]=mid($('open'));setTimeout(()=>pop(X,Y-20,26),calm?0:850);
+const rest2=[$('top'),...document.querySelectorAll('.day,.let,.nite')];rest2.forEach(e=>e.inert=true);
+$('open').addEventListener('click',()=>{const g=$('gift');if(g.classList.contains('go'))return;g.classList.add('go');document.querySelector('.vid').classList.add('fade');music();if(!singing)song();const[X,Y]=mid($('open'));setTimeout(()=>pop(X,Y-20,26),calm?0:850);
  setTimeout(()=>{rest2.forEach(e=>e.inert=false);root.classList.remove('locked');g.classList.add('bye');if(!calm)setTimeout(first.show,900);setTimeout(()=>g.remove(),800)},calm?50:2050)});
 document.querySelectorAll('.lidp').forEach(b=>b.addEventListener('click',()=>{b.closest('figure').classList.add('on');chime(77,81,84);setTimeout(()=>pop(...mid(b.parentNode)),300)}));
 $('env').addEventListener('click',()=>{const v=$('env');if(v.classList.contains('op'))return;v.classList.add('op');chime(72,77,81,84);pop(...mid(v));setTimeout(()=>{v.remove();$('txt').classList.add('on')},calm?50:1300)});
