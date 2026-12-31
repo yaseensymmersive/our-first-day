@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Our first day</title>
-<meta name="claude:search" content="A New Year gift page for a partner in a long distance relationship. The reader taps a gift box to open it, uncovers photos of a first date one by one, unseals a letter, pulls two stars together, sets off fireworks to music box music and holds a heart to reveal the last line. Night purple, sky blue, cream corduroy and dusty rose. Also: digital love letter, surprise reveal, greeting card.">
+<meta name="claude:search" content="A New Year gift page for a partner in a long distance relationship. The reader taps a gift box to open it, uncovers photos of a first date one by one, unseals a letter, pulls two stars together, sets off fireworks to a song and holds a heart to reveal the last line. Night purple, sky blue, cream corduroy and dusty rose. Also: digital love letter, surprise reveal, greeting card.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -20,7 +20,6 @@ h2{font-size:clamp(32px,6vw,50px)}p{margin:0}img{display:block;width:100%;height
 .js .gift{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:24px;overflow:hidden;color:#fff6f1;background:radial-gradient(circle at 50% 55%,#6d4672,#2b2350 70%)}
 .js.locked,.js.locked body{overflow:hidden}
 .gift h2,.gift p{transition:opacity .4s}.gift p{font-size:18px}
-.gift .p2{display:none}.yt .gift .p2{display:block}.yt .gift .p1{display:none}.yt .gift{padding-bottom:262px}.yt .gift button{width:min(52vw,28vh,240px)}
 .gift button{all:unset;cursor:pointer;width:min(68vw,290px);position:relative;-webkit-tap-highlight-color:transparent;animation:bob 2.6s ease-in-out infinite}
 .gift button:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:20px}
 .gift svg{display:block;width:100%;overflow:visible}
@@ -39,7 +38,7 @@ h2{font-size:clamp(32px,6vw,50px)}p{margin:0}img{display:block;width:100%;height
 #snd svg{width:24px;fill:currentColor}#snd .sl{display:none}#snd[aria-pressed=false] .sl{display:block}#snd[aria-pressed=false]{opacity:.75}
 .pop{position:absolute;z-index:60;width:22px;height:22px;margin:-11px;pointer-events:none}
 </style>
-<div id="pops" aria-hidden="true"></div><button id="snd" type="button" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="17.5" cy="15.5" r="2.6"/><path class="sl" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2"/></svg></button><div class="gift" id="gift"><h2>I have something for you</h2><p class="p1">Tap the gift to open it</p><p class="p2">Play the song first, then tap the gift</p>
+<div id="pops" aria-hidden="true"></div><button id="snd" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="17.5" cy="15.5" r="2.6"/><path class="sl" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2"/></svg></button><div class="gift" id="gift"><h2>I have something for you</h2><p>Tap the gift to open it</p>
 <button id="open" type="button" aria-label="Open the gift"><svg viewBox="0 0 240 240" aria-hidden="true">
 <ellipse cx="120" cy="224" rx="92" ry="9" fill="#1d173a" opacity=".55"/>
 <path d="M40 112h160v104a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8Z" fill="#b97a78"/><path d="M150 112h50v104a8 8 0 0 1-8 8h-42Z" fill="#8d5a5a" opacity=".55"/>
@@ -143,7 +142,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:active{sca
 <style>
 .song{background:var(--rose);color:#fff6f1;text-align:center}.song .in{padding-block:20px 76px}.song p{margin:0 auto 24px}.song.no p{display:none}
 .vid{width:200px;height:200px;margin:auto;background:#1d2a4d;padding:0;box-shadow:0 0 0 10px #fff,0 18px 34px -8px #2b235088}.vid iframe{display:block;width:100%;height:100%;border:0}
-.yt.locked .vid{position:fixed;z-index:55;left:50%;bottom:32px;margin:0 0 0 -100px;transition:opacity .4s}.yt.locked .vid.fade{opacity:0}
 .song a{display:none;font:600 18px/1 Gab,system-ui,sans-serif;color:#2b2350;background:#ffd98a;border-radius:99px;padding:17px 30px;text-decoration:none}
 .song.no .vid{display:none}.song.no a{display:inline-block}
 </style>
@@ -173,21 +171,17 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 const HP='M12 21C5 15 2 11.5 2 7.8A5.3 5.3 0 0 1 12 5a5.3 5.3 0 0 1 10 2.8C22 11.5 19 15 12 21Z';
 const pop=(X,Y,n=12)=>{if(calm)return;for(let i=0;i<n;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('class','pop');e.innerHTML='<path d="'+HP+'" fill="'+['#ff8f9d','#fff6f1','#ffd98a','#c2315c'][i%4]+'"/>';e.style.left=X+'px';e.style.top=Y+'px';$('pops').append(e);
  const a=Math.random()*6.283,d=70+Math.random()*120;e.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-50}px) scale(${.7+Math.random()}) rotate(${Math.random()*80-40}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.15}px,${Math.sin(a)*d+40}px) scale(.5)`,opacity:0}],{duration:1300+Math.random()*600,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>e.remove()}};
-// music box, played by the page itself: no audio file
-let yp=null,singing=false,ac,out,nx=0,bt=0,on=true,iv=0;
-const N=m=>440*2**((m-69)/12);
-const ring=(m,t,v=.16,d=2.4)=>{if(!ac)return;for(const[k,g,q]of[[1,1,d],[2,.28,d*.6],[4.02,.07,d*.25]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=N(m)*k;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.008);a.gain.exponentialRampToValueAtTime(.0001,t+q);o.connect(a).connect(out);o.start(t);o.stop(t+q+.05)}};
-const BASS=[[53,60,65,69],[48,55,64,67],[50,57,62,65],[46,53,62,65],[53,60,65,69],[45,52,60,64],[46,53,58,62],[48,55,60,64]];
-const TUNE=[77,0,76,72,0,0,69,72, 76,0,0,74,72,0,0,0, 74,0,72,69,0,0,65,69, 70,0,0,72,74,0,0,0, 81,0,79,77,0,0,76,72, 76,0,0,72,69,0,0,0, 74,0,77,74,0,70,0,72, 72,0,0,76,79,0,0,0];
-const tick=()=>{while(nx<ac.currentTime+.5){const i=bt%64,c=BASS[i>>3];if(i%2===0)ring(c[(i>>1)%4],nx,.055,2);if(TUNE[i])ring(TUNE[i],nx,.13,2.8);nx+=.31;bt++}};
-const music=()=>{try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();out=ac.createGain();out.gain.value=.55;const d=ac.createDelay(1),f=ac.createGain();d.delayTime.value=.31;f.gain.value=.3;out.connect(ac.destination);out.connect(d);d.connect(f).connect(d);f.connect(ac.destination);nx=ac.currentTime+.9}ac.resume();clearInterval(iv);iv=setInterval(()=>{if(ac.state!=='running'||singing)return;if(nx<ac.currentTime)nx=ac.currentTime+.05;tick()},120)}catch(e){}};
+// sound: the song (YouTube player at the end of the page) and the fireworks
+let yp=null,singing=false,ac,on=true;
+const music=()=>{try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A()}ac.resume()}catch(e){}};
 const song=()=>{try{yp?.playVideo?.()}catch(e){}};
 window.onYouTubeIframeAPIReady=()=>{$('song').classList.remove('no');const t=setTimeout(()=>$('song').classList.add('no'),12000);
  const p=new YT.Player('yt',{videoId:'naUqWQ-of6o',width:'100%',height:'100%',playerVars:{start:30,playsinline:1,rel:0},events:{
- onReady:()=>{clearTimeout(t);$('song').classList.remove('no');yp=p;root.classList.add('yt');if(!root.classList.contains('locked')&&on)song()},
- onError:()=>{clearTimeout(t);singing=false;root.classList.remove('yt');if(on&&ac)music();$('song').classList.add('no')},
+ onReady:()=>{clearTimeout(t);$('song').classList.remove('no');yp=p;if(!root.classList.contains('locked')&&on)song()},
+ onError:()=>{clearTimeout(t);singing=false;$('song').classList.add('no')},
  onStateChange:e=>{if(e.data===1){singing=true;on=true;$('snd').setAttribute('aria-pressed',true)}else if(e.data===0){try{p.seekTo(30,true);p.playVideo()}catch(x){singing=false}}}}})};
 {const y=document.createElement('script');y.src='https://www.youtube.com/iframe_api';document.head.append(y)}
+document.addEventListener('click',()=>{if(on&&!singing&&!root.classList.contains('locked'))song()},true);
 // firework sound: a deep pop, then crackles
 let bm,cr,fx,lc=0;
 const crack=()=>{if(!ac||!on||ac.state!=='running')return;const t=ac.currentTime;if(t-lc<.07)return;lc=t;
@@ -196,19 +190,18 @@ const crack=()=>{if(!ac||!on||ac.state!=='running')return;const t=ac.currentTime
   fx=ac.createDynamicsCompressor();fx.connect(ac.destination)}
  const go=(b,at,v,hp)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=.85+Math.random()*.35;g.gain.value=v;if(hp){const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=1800;s.connect(f).connect(g)}else s.connect(g);g.connect(fx);s.start(at)};
  go(bm,t,.38);go(cr,t+.14,.26,true)};
-const chime=(...m)=>{if(ac&&on)m.forEach((x,i)=>ring(x,ac.currentTime+.02+i*.09,.14,1.6))};
 document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():on&&ac.resume()});
 const mid=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
 history.scrollRestoration='manual';scrollTo(0,0);
 const rest2=[$('top'),...document.querySelectorAll('.day,.let,.nite')];rest2.forEach(e=>e.inert=true);
-$('open').addEventListener('click',()=>{const g=$('gift');if(g.classList.contains('go'))return;g.classList.add('go');document.querySelector('.vid').classList.add('fade');music();if(!singing)song();const[X,Y]=mid($('open'));setTimeout(()=>pop(X,Y-20,26),calm?0:850);
+$('open').addEventListener('click',()=>{const g=$('gift');if(g.classList.contains('go'))return;g.classList.add('go');music();if(!singing)song();const[X,Y]=mid($('open'));setTimeout(()=>pop(X,Y-20,26),calm?0:850);
  setTimeout(()=>{rest2.forEach(e=>e.inert=false);root.classList.remove('locked');g.classList.add('bye');if(!calm)setTimeout(first.show,900);setTimeout(()=>g.remove(),800)},calm?50:2050)});
-document.querySelectorAll('.lidp').forEach(b=>b.addEventListener('click',()=>{b.closest('figure').classList.add('on');chime(77,81,84);setTimeout(()=>pop(...mid(b.parentNode)),300)}));
-$('env').addEventListener('click',()=>{const v=$('env');if(v.classList.contains('op'))return;v.classList.add('op');chime(72,77,81,84);pop(...mid(v));setTimeout(()=>{v.remove();$('txt').classList.add('on')},calm?50:1300)});
+document.querySelectorAll('.lidp').forEach(b=>b.addEventListener('click',()=>{b.closest('figure').classList.add('on');setTimeout(()=>pop(...mid(b.parentNode)),300)}));
+$('env').addEventListener('click',()=>{const v=$('env');if(v.classList.contains('op'))return;v.classList.add('op');pop(...mid(v));setTimeout(()=>{v.remove();$('txt').classList.add('on')},calm?50:1300)});
 $('snd').addEventListener('click',()=>{on=!on;$('snd').setAttribute('aria-pressed',on);if(on){music();if(singing)song()}else{ac?.suspend();if(singing)try{yp.pauseVideo()}catch(e){}}});
 const two=$('two'),sy=$('sy'),sm=$('sm'),ln=$('ln');let sx=0,sY=0,ox=0,oy=0,dg=false;
 const line=()=>{const q=two.getBoundingClientRect(),k=e=>{const b=e.querySelector('svg').getBoundingClientRect();return[b.left+b.width/2-q.left,b.top+b.height/2-q.top]},[a,b]=k(sy),[c,d]=k(sm),L=Math.hypot(c-a,d-b);ln.style.left=a+'px';ln.style.top=b+'px';ln.style.width=L+'px';ln.style.transform=`rotate(${Math.atan2(d-b,c-a)}rad)`;ln.style.opacity=Math.max(.25,1-L/260);return L};
-const meet=()=>{if(joined)return;joined=true;dg=false;const[X,Y]=mid(sm.querySelector('svg'));two.classList.add('ok');ln.style.display='none';chime(65,72,77,81,84);pop(X,Y,30);$('far').classList.add('off');$('near').classList.add('on');$('go').classList.add('on');nite.rest();if(!calm)setTimeout(nite.show,500)};
+const meet=()=>{if(joined)return;joined=true;dg=false;const[X,Y]=mid(sm.querySelector('svg'));two.classList.add('ok');ln.style.display='none';pop(X,Y,30);$('far').classList.add('off');$('near').classList.add('on');$('go').classList.add('on');nite.rest();if(!calm)setTimeout(nite.show,500)};
 const mv=(x,y)=>{sx=x;sY=y;sy.style.translate=x+'px '+y+'px'};
 sy.addEventListener('pointerdown',e=>{if(joined)return;dg=true;ox=e.clientX-sx;oy=e.clientY-sY;sy.classList.add('dr');sy.setPointerCapture(e.pointerId)});
 sy.addEventListener('pointermove',e=>{if(!dg)return;mv(e.clientX-ox,e.clientY-oy);if(line()<58)meet()});
@@ -216,7 +209,7 @@ for(const x of['pointerup','pointercancel'])sy.addEventListener(x,()=>{dg=false;
 sy.addEventListener('click',e=>{e.stopPropagation();if(e.detail===0)meet()});
 const lo=new ResizeObserver(()=>{if(!joined)line()});lo.observe(two);
 let tm=0;const hb=$('hold');
-const done=()=>{tm=0;const[X,Y]=mid(hb);$('last').classList.add('off');$('end').classList.add('on');chime(65,69,72,77,81,84,89);pop(X,Y,34);if(calm)return;const q=$('nite').getBoundingClientRect(),y=Y-q.top;for(let i=0;i<9;i++)setTimeout(()=>nite.burst(q.width*(.12+Math.random()*.76),y-260+Math.random()*300),i*300)};
+const done=()=>{tm=0;const[X,Y]=mid(hb);$('last').classList.add('off');$('end').classList.add('on');pop(X,Y,34);if(calm)return;const q=$('nite').getBoundingClientRect(),y=Y-q.top;for(let i=0;i<9;i++)setTimeout(()=>nite.burst(q.width*(.12+Math.random()*.76),y-260+Math.random()*300),i*300)};
 const up=()=>{clearTimeout(tm);tm=0;hb.classList.remove('dn')};
 hb.addEventListener('pointerdown',()=>{up();hb.classList.add('dn');tm=setTimeout(done,1500)});
 for(const x of['pointerup','pointercancel','pointerleave'])hb.addEventListener(x,up);
