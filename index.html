@@ -187,6 +187,9 @@ window.onYouTubeIframeAPIReady=()=>{$('song').classList.remove('no');const t=set
  onReady:()=>{clearTimeout(t);$('song').classList.remove('no');yp=p;if(!root.classList.contains('locked')&&on)song()},
  onError:()=>{clearTimeout(t);singing=false;$('song').classList.add('no')},
  onStateChange:e=>{if(e.data===1){singing=true;on=true;$('snd').setAttribute('aria-pressed',true)}else if(e.data===0){try{p.seekTo(30,true);p.playVideo()}catch(x){singing=false}}}}})};
+// endless song: jump back to 0:30 just before the end, and resume when she comes back
+setInterval(()=>{if(!singing||!on||!yp?.getDuration)return;const d=yp.getDuration(),t=yp.getCurrentTime();if(d>40&&d-t<.8)yp.seekTo(30,true)},200);
+let was=false;document.addEventListener('visibilitychange',()=>{if(!yp?.getPlayerState)return;if(document.hidden)was=[1,3].includes(yp.getPlayerState());else if(was&&on)setTimeout(song,300)});
 {const y=document.createElement('script');y.src='https://www.youtube.com/iframe_api';document.head.append(y)}
 document.addEventListener('click',()=>{if(on&&!singing&&!root.classList.contains('locked'))song()},true);
 // firework sound: a deep pop, then crackles
