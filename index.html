@@ -43,9 +43,12 @@ h2{font-size:clamp(32px,6vw,50px)}p{margin:0}img{display:block;width:100%;height
 .anim .hero h1{--s:190ms}.anim figure,.anim .fr div{opacity:0;translate:0 70px;transition:opacity .8s,translate 1s cubic-bezier(.2,.8,.3,1)}.anim .fr div:nth-child(2){transition-delay:.2s}.anim .fr div:nth-child(3){transition-delay:.4s}.anim .fr div:nth-child(4){transition-delay:.6s}
 .anim figure.say,.anim .fr div.say{opacity:1;translate:0 0}
 .anim figure:not(.on) .lidp svg{animation:beat 1.6s infinite}
+#ask{display:none}.ask #ask{position:fixed;inset:0;z-index:44;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;text-align:center;background:linear-gradient(#8fb0ea,#b2caf5 60%);animation:rise .7s both}
+#ask .sp{height:236px}#skip{background:none;color:#1d2a4d;font:400 16px/1.3 Pen,cursive;text-decoration:underline;padding:14px}
+.ask .vid{position:fixed;z-index:45;left:50%;top:50%;width:min(80vw,320px);margin:0;translate:-50% calc(-50% + 14px);animation:fadein .7s .2s both}@keyframes fadein{from{opacity:0}}
 .pop{position:absolute;z-index:60;width:22px;height:22px;margin:-11px;pointer-events:none}
 </style>
-<div id="pops" aria-hidden="true"></div><button id="snd" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="17.5" cy="15.5" r="2.6"/><path class="sl" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2"/></svg></button><div class="gift" id="gift"><h2>I have something for you</h2><p>Tap the gift to open it</p>
+<div id="ask"><h2>This song is for you</h2><p>Press play, and your gift begins</p><div class="sp"></div><button id="skip" type="button">Open it without the song</button></div><div id="pops" aria-hidden="true"></div><button id="snd" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="17.5" cy="15.5" r="2.6"/><path class="sl" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2"/></svg></button><div class="gift" id="gift"><h2>I have something for you</h2><p>Tap the gift to open it</p>
 <button id="open" type="button" aria-label="Open the gift"><svg viewBox="0 0 240 240" aria-hidden="true">
 <ellipse cx="120" cy="224" rx="92" ry="9" fill="#1d173a" opacity=".55"/>
 <path d="M40 112h160v104a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8Z" fill="#b97a78"/><path d="M150 112h50v104a8 8 0 0 1-8 8h-42Z" fill="#8d5a5a" opacity=".55"/>
@@ -179,28 +182,39 @@ const HP='M12 21C5 15 2 11.5 2 7.8A5.3 5.3 0 0 1 12 5a5.3 5.3 0 0 1 10 2.8C22 11
 const pop=(X,Y,n=12)=>{if(calm)return;for(let i=0;i<n;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('class','pop');e.innerHTML='<path d="'+HP+'" fill="'+['#ff8f9d','#fff6f1','#ffd98a','#c2315c'][i%4]+'"/>';e.style.left=X+'px';e.style.top=Y+'px';$('pops').append(e);
  const a=Math.random()*6.283,d=70+Math.random()*120;e.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-50}px) scale(${.7+Math.random()}) rotate(${Math.random()*80-40}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.15}px,${Math.sin(a)*d+40}px) scale(.5)`,opacity:0}],{duration:1300+Math.random()*600,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>e.remove()}};
 // sound: the song (YouTube player at the end of the page) and the fireworks
-let yp=null,singing=false,ac,on=true;
-const music=()=>{try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A()}ac.resume()}catch(e){}};
+let yp=null,singing=false,failed=false,asking=false,begun=false,ac,on=true;
+const music=()=>{try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A()}ac.resume();const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}catch(e){}};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 const song=()=>{try{yp?.playVideo?.()}catch(e){}};
 window.onYouTubeIframeAPIReady=()=>{$('song').classList.remove('no');const t=setTimeout(()=>$('song').classList.add('no'),12000);
  const p=new YT.Player('yt',{videoId:'naUqWQ-of6o',width:'100%',height:'100%',playerVars:{start:30,playsinline:1,rel:0},events:{
- onReady:()=>{clearTimeout(t);$('song').classList.remove('no');yp=p;if(!root.classList.contains('locked')&&on)song()},
- onError:()=>{clearTimeout(t);singing=false;$('song').classList.add('no')},
- onStateChange:e=>{if(e.data===1){singing=true;on=true;$('snd').setAttribute('aria-pressed',true)}else if(e.data===0){try{p.seekTo(30,true);p.playVideo()}catch(x){singing=false}}}}})};
+ onReady:()=>{clearTimeout(t);$('song').classList.remove('no');yp=p;if(begun)late()},
+ onError:()=>{clearTimeout(t);singing=false;failed=true;yp=null;$('song').classList.add('no');if(asking)close()},
+ onStateChange:e=>{if(e.data===1){singing=true;if(asking)setTimeout(close,500);on=true;$('snd').setAttribute('aria-pressed',true)}else if(e.data===0){try{p.seekTo(30,true);p.playVideo()}catch(x){singing=false}}}}})};
+// iPhone and iPad start a YouTube song only from a tap on the player itself; other phones may do the same
+const apple=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const ask=()=>{if(asking||singing||failed||!yp)return;asking=true;root.classList.add('ask')};
+const close=()=>{if(!asking)return;asking=false;root.classList.remove('ask');begin()};
+const gate=()=>{const t0=Date.now();const k=setInterval(()=>{const w=Date.now()-t0,st=yp?.getPlayerState?.();
+ if(singing||failed||w>4000&&!yp){clearInterval(k);begin()}
+ else if(yp&&(apple||w>4000||w>700&&st!==3)){clearInterval(k);ask()}},100)};
+const late=()=>{if(!on||singing)return;if(apple)return ask();song();setTimeout(ask,2500)};
 // endless song: jump back to 0:30 just before the end, and resume when she comes back
 setInterval(()=>{if(!singing||!on||!yp?.getDuration)return;const d=yp.getDuration(),t=yp.getCurrentTime();if(d>40&&d-t<.8)yp.seekTo(30,true)},200);
 let was=false;document.addEventListener('visibilitychange',()=>{if(!yp?.getPlayerState)return;if(document.hidden)was=[1,3].includes(yp.getPlayerState());else if(was&&on)setTimeout(song,300)});
-{const y=document.createElement('script');y.src='https://www.youtube.com/iframe_api';document.head.append(y)}
-document.addEventListener('click',()=>{if(on&&!singing&&!root.classList.contains('locked'))song()},true);
+{const y=document.createElement('script');y.src='https://www.youtube.com/iframe_api';y.onerror=()=>failed=true;document.head.append(y)}
+document.addEventListener('click',()=>{if(on&&ac&&ac.state!=='running')ac.resume()},true);
 // firework sound: a deep pop, then crackles
 let bm,cr,fx,lc=0;
-const crack=()=>{if(!ac||!on||ac.state!=='running')return;const t=ac.currentTime;if(t-lc<.07)return;lc=t;
+const crack=()=>{if(!ac||!on||document.hidden)return;if(ac.state!=='running'){ac.resume().then(()=>{if(ac.state==='running')crack()}).catch(()=>{});return}const t=ac.currentTime;if(t-lc<.07)return;lc=t;
  if(!bm){const R=ac.sampleRate,mk=s=>ac.createBuffer(1,R*s|0,R);bm=mk(.7);let d=bm.getChannelData(0),l=0;for(let i=0;i<d.length;i++){const u=i/R;l+=(Math.random()*2-1-l)*(.035+.3*Math.exp(-u*45));d[i]=(l*2.6*Math.exp(-u*7)+.7*Math.sin(6.283*(48*u-6*Math.exp(-u*14)))*Math.exp(-u*9))*Math.min(1,i/60)}
   cr=mk(1.3);d=cr.getChannelData(0);for(let k=0;k<85;k++){const a=(Math.random()**1.5*1.2*R)|0,g=(.25+Math.random()*.75)*(1-a/R/1.35),n=R*(.004+Math.random()*.01);for(let i=0;i<n&&a+i<d.length;i++)d[a+i]+=(Math.random()*2-1)*g*Math.exp(-5*i/n)}
   fx=ac.createDynamicsCompressor();fx.connect(ac.destination)}
  const go=(b,at,v,hp)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=.85+Math.random()*.35;g.gain.value=v;if(hp){const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=1800;s.connect(f).connect(g)}else s.connect(g);g.connect(fx);s.start(at)};
  go(bm,t,.38);go(cr,t+.14,.26,true)};
 document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():on&&ac.resume()});
+const begin=()=>{if(begun)return;begun=true;rest2.forEach(e=>e.inert=false);root.classList.remove('locked');setTimeout(()=>document.querySelectorAll('.hero h1,.hero p').forEach(say),250);if(!calm)setTimeout(first.show,900)};
+$('skip').addEventListener('click',()=>{music();close()});
 const mid=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
 // words arrive one by one
 const say=e=>e.classList.add('say');let words=()=>{};
@@ -214,11 +228,11 @@ if(!calm&&'IntersectionObserver'in window){root.classList.add('anim');
  let n=0;document.querySelectorAll('#txt p').forEach(p=>{n=words(p,n)+4})}
 history.scrollRestoration='manual';scrollTo(0,0);
 const rest2=[$('top'),...document.querySelectorAll('.day,.let,.nite')];rest2.forEach(e=>e.inert=true);
-$('open').addEventListener('click',()=>{const g=$('gift');if(g.classList.contains('go'))return;g.classList.add('go');music();if(!singing)song();const[X,Y]=mid($('open'));setTimeout(()=>pop(X,Y-20,26),calm?0:850);
- setTimeout(()=>{rest2.forEach(e=>e.inert=false);root.classList.remove('locked');g.classList.add('bye');setTimeout(()=>document.querySelectorAll('.hero h1,.hero p').forEach(say),250);if(!calm)setTimeout(first.show,900);setTimeout(()=>g.remove(),800)},calm?50:2050)});
+$('open').addEventListener('click',()=>{const g=$('gift');if(g.classList.contains('go'))return;g.classList.add('go');music();if(!apple)song();const[X,Y]=mid($('open'));setTimeout(()=>pop(X,Y-20,26),calm?0:850);
+ setTimeout(()=>{g.classList.add('bye');setTimeout(()=>g.remove(),800);gate()},calm?50:2050)});
 document.querySelectorAll('.lidp').forEach(b=>b.addEventListener('click',()=>{b.closest('figure').classList.add('on');setTimeout(()=>say(b.closest('figure').querySelector('figcaption')),700);setTimeout(()=>pop(...mid(b.parentNode)),300)}));
 $('env').addEventListener('click',()=>{const v=$('env');if(v.classList.contains('op'))return;v.classList.add('op');pop(...mid(v));setTimeout(()=>{v.remove();$('txt').classList.add('on');setTimeout(()=>document.querySelectorAll('#txt p').forEach(say),60)},calm?50:1300)});
-$('snd').addEventListener('click',()=>{on=!on;$('snd').setAttribute('aria-pressed',on);if(on){music();if(singing)song()}else{ac?.suspend();if(singing)try{yp.pauseVideo()}catch(e){}}});
+$('snd').addEventListener('click',()=>{on=!on;$('snd').setAttribute('aria-pressed',on);if(on){music();if(yp&&!apple||singing)song()}else{ac?.suspend();if(singing&&yp)try{yp.pauseVideo()}catch(e){}}});
 const two=$('two'),sy=$('sy'),sm=$('sm'),ln=$('ln');let sx=0,sY=0,ox=0,oy=0,dg=false;
 const line=()=>{const q=two.getBoundingClientRect(),k=e=>{const b=e.querySelector('svg').getBoundingClientRect();return[b.left+b.width/2-q.left,b.top+b.height/2-q.top]},[a,b]=k(sy),[c,d]=k(sm),L=Math.hypot(c-a,d-b);ln.style.left=a+'px';ln.style.top=b+'px';ln.style.width=L+'px';ln.style.transform=`rotate(${Math.atan2(d-b,c-a)}rad)`;ln.style.opacity=Math.max(.25,1-L/260);return L};
 const meet=()=>{if(joined)return;joined=true;dg=false;const[X,Y]=mid(sm.querySelector('svg'));two.classList.add('ok');ln.style.display='none';pop(X,Y,30);$('far').classList.add('off');$('near').classList.add('on');$('go').classList.add('on');nite.rest();if(!calm)setTimeout(nite.show,500)};
