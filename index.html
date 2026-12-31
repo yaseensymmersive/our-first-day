@@ -198,7 +198,7 @@ const ask=()=>{if(asking||singing||failed||!yp)return;asking=true;root.classList
 const close=()=>{if(!asking)return;asking=false;root.classList.remove('ask');begin()};
 const gate=()=>{const t0=Date.now();const k=setInterval(()=>{const w=Date.now()-t0,st=yp?.getPlayerState?.();
  if(singing||failed||w>4000&&!yp){clearInterval(k);begin()}
- else if(yp&&(apple||w>4000||w>700&&st!==3)){clearInterval(k);ask()}},100)};
+ else if(yp&&(apple||w>4000||w>1800&&st!==3)){clearInterval(k);ask()}},100)};
 const late=()=>{if(!on||singing)return;if(apple)return ask();song();setTimeout(ask,2500)};
 // endless song: jump back to 0:30 just before the end, and resume when she comes back
 setInterval(()=>{if(!singing||!on||!yp?.getDuration)return;const d=yp.getDuration(),t=yp.getCurrentTime();if(d>40&&d-t<.8)yp.seekTo(30,true)},200);
